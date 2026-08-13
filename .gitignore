@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# env
+.env
+
+# uv
+# (uv.lock IS committed — don't ignore it, it's the lockfile everyone should share)
+
+# OS
+.DS_Store
