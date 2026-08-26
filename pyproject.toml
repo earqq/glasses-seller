@@ -3,7 +3,7 @@ name = "glasses-seller"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi>=0.115",
+    "fastapi[standard]>=0.115",
     "uvicorn[standard]>=0.32",
     "langgraph>=0.6",
     "langchain-anthropic>=0.3",
