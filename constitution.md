@@ -14,7 +14,7 @@
 | Package manager | `uv` — no `pip install`, no bare `venv` |
 | API framework | FastAPI |
 | Agent orchestration | LangGraph |
-| LLM | Claude, via `langchain-anthropic` |
+| LLM | Claude, via `langchain-anthropic` — default provider, accessed only through `app/agent/llm.py::build_llm()` |
 | Database | MongoDB, accessed at runtime via Motor (async) |
 | Conversation memory | LangGraph checkpointer (`langgraph-checkpoint-mongodb`) |
 | Channel | WhatsApp via the Meta Cloud API directly (not Twilio) |
@@ -35,6 +35,12 @@ No new dependency (`uv add ...`) without going through the ask-first gate (Artic
 - `app/catalog/` — `ProductRepository` (a `typing.Protocol`) + `MongoProductRepository`
   (the Motor-backed implementation). Agent tools depend on the Protocol, never on Motor
   or MongoDB specifics directly.
+- `app/agent/llm.py` — the **only** module allowed to import a provider SDK
+  (`langchain_anthropic` or any future equivalent). `build_llm()` returns a
+  `langchain_core.language_models.BaseChatModel`; `graph.py` and everything else depend
+  on that type, never on a concrete provider class. This is what keeps the model
+  swappable without touching the graph or tools — the harness stays, the model doesn't
+  have to.
 - `app/channels/whatsapp/` — Meta Graph API client, webhook signature verification,
   inbound payload schemas.
 - `app/api/routes/` — `whatsapp.py` (webhook), `chat.py` (plain HTTP test harness that
