@@ -1,3 +1,4 @@
+from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import SystemMessage
 from langgraph.graph import START, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
@@ -12,18 +13,20 @@ from app.catalog.repository import ProductRepository
 from app.core.config import settings
 
 
-def build_graph(repository: ProductRepository, checkpointer):
+def build_graph(
+    repository: ProductRepository, checkpointer, llm: BaseChatModel | None = None
+):
     tools = [
         make_search_products_tool(repository),
         make_get_product_details_tool(repository),
         make_get_delivery_estimate_tool(repository),
     ]
 
-    llm = build_llm(settings).bind_tools(tools)
+    chat_model = (llm or build_llm(settings)).bind_tools(tools)
 
     async def agent_node(state: AgentState) -> dict:
         messages = [SystemMessage(SYSTEM_PROMPT), *state["messages"]]
-        response = await llm.ainvoke(messages)
+        response = await chat_model.ainvoke(messages)
         return {"messages": [response]}
 
     graph = StateGraph(AgentState)
