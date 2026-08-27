@@ -61,9 +61,9 @@ explicitly in its spec.
 ## Article 3 — Data access boundary
 
 - Runtime database access is **always** direct via Motor — never MCP. A MongoDB MCP
-  server may be connected in Claude Code sessions for development-time use only
-  (schema inspection, seeding, debugging). The running app never talks to Mongo
-  through MCP.
+  server is declared in `.mcp.json` (committed, read-only by default) for
+  development-time use only (schema inspection, seeding, debugging). The running app
+  never talks to Mongo through MCP.
 - Product `_id`s are Mongo `ObjectId`s. Repository implementations convert to/from
   plain `str` at the boundary — nothing above the repository layer (tools, or any
   schema surfaced to the agent) should ever see a raw `ObjectId`.
