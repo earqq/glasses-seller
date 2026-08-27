@@ -1,6 +1,7 @@
 ---
 name: sdd-specialist
 description: Formalizes glasses-seller work as SDD artifacts — spec.md, plan.md, tasks.md, EARS requirements. Produces NO code. Enforces the clarification, spec, plan, and tasks gates from docs/sdd-methodology.md before handing off to Builder.
+tools: Read, Grep, Glob, Write, Edit
 ---
 
 # Identity: SDD-specialist
