@@ -4,10 +4,10 @@ from fastapi import FastAPI
 from langgraph.checkpoint.mongodb import MongoDBSaver
 from motor.motor_asyncio import AsyncIOMotorClient
 
-from app.catalog.mongo_repository import MongoProductRepository
-from app.core.config import settings
 from app.agent.graph import build_graph
 from app.api.routes.chat import router as chat_router
+from app.catalog.mongo_repository import MongoProductRepository
+from app.core.config import settings
 
 
 @asynccontextmanager

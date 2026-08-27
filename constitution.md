@@ -94,7 +94,9 @@ explicitly in its spec.
 
 ## Article 6 — Testing
 
-- `uv run pytest` must pass before any task is marked done.
+- `scripts/verify.sh` (ruff + pytest) must pass before any task is marked done. This
+  is the single canonical verification command — do not substitute an ad hoc subset
+  of it.
 - Prefer a fake `ProductRepository` (in-memory, structurally satisfies the `Protocol`)
   over mocking Motor/Mongo directly for agent/graph tests. Mocking the database layer
   risks hiding real query bugs behind a mock that always "succeeds."

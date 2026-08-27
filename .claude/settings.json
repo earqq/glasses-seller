@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:www.anthropic.com)",
+      "Bash(mkdir -p \"/private/tmp/claude-501/-Users-earq-Projects--glasses-seller/126f83f0-170e-4187-8ffa-03ab619950f5/scratchpad\")",
+      "Bash(uv sync *)",
+      "Bash(.venv/bin/python -c \"import fastapi, langgraph, motor; print\\('fastapi', fastapi.__version__\\); print\\('langgraph', langgraph.__version__\\); print\\('motor', motor.version\\)\")",
+      "Bash(git status *)",
+      "Bash(git restore *)",
+      "Bash(git add *)",
+      "Bash(git rm *)",
+      "Bash(git reset *)",
+      "Bash(git commit -m ' *)"
+    ]
+  },
+  "hooks": {
+    "SubagentStop": [
+      {
+        "matcher": "builder",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"/Users/earq/Projects/ glasses-seller/scripts/verify_hook.sh\"",
+            "statusMessage": "Running scripts/verify.sh (ruff + pytest)..."
+          }
+        ]
+      }
+    ]
+  }
+}

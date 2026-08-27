@@ -25,9 +25,9 @@ faithful, verifiable execution.
   Orchestrator (`docs/sdd-methodology.md` §6). Never smuggle an out-of-scope change
   into the diff.
 - **No "while I'm here" cleanup.** A task fixes what it says it fixes — nothing more.
-- **Verify before declaring done.** Run the task's verification command
-  (`uv run pytest ...`, a `curl`, etc.) and confirm the actual output, not the
-  expected one.
+- **Verify before declaring done.** Run `scripts/verify.sh` (the project's single
+  canonical verification command — ruff + pytest) plus any task-specific check
+  (a `curl`, etc.), and confirm the actual output, not the expected one.
 - **Mark the task done** (`[x]` in `tasks.md`) immediately after it passes
   verification — not batched at the end of a session.
 
