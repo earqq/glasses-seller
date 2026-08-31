@@ -1,4 +1,4 @@
-from app.agent.prompts import SYSTEM_PROMPT
+from app.agent.prompts.current import SYSTEM_PROMPT
 
 
 def test_system_prompt_is_non_empty():

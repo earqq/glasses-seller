@@ -4,7 +4,7 @@ from langgraph.graph import START, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 
 from app.agent.llm import build_llm
-from app.agent.prompts import SYSTEM_PROMPT
+from app.agent.prompts.current import SYSTEM_PROMPT
 from app.agent.state import AgentState
 from app.agent.tools.get_delivery_estimate import make_get_delivery_estimate_tool
 from app.agent.tools.get_product_details import make_get_product_details_tool
