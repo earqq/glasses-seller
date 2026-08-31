@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Agent request loop — glasses-seller",
+    "output": "c4-component-agent-loop.archify.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    { "id": "loop", "label": "ReAct loop" },
+    { "id": "validation", "label": "Answer validation — target, not built", "variant": "exception" }
+  ],
+  "mainPath": ["query", "memory", "model", "thought", "validate", "response"],
+  "nodes": [
+    { "id": "query", "lane": "loop", "col": 0, "type": "external", "label": "User query", "width": 132 },
+    { "id": "memory", "lane": "loop", "col": 1, "type": "database", "label": "Session memory", "sublabel": "Mongo checkpointer", "width": 132 },
+    { "id": "model", "lane": "loop", "col": 2, "type": "backend", "label": "Model reasoning", "sublabel": "chat_model.ainvoke", "width": 132 },
+    { "id": "thought", "lane": "loop", "col": 3, "type": "backend", "label": "Thought", "sublabel": "tool call, or final answer?", "width": 132 },
+    { "id": "action", "lane": "loop", "col": 4, "type": "messagebus", "label": "Action (tools)", "sublabel": "search / details / delivery", "width": 132 },
+    { "id": "validate", "lane": "validation", "col": 4, "type": "security", "label": "validate", "sublabel": "faithfulness + completeness", "tag": "target — not built", "width": 132 },
+    { "id": "response", "lane": "loop", "col": 5, "type": "backend", "label": "response 200", "width": 132 }
+  ],
+  "edges": [
+    { "id": "query-memory", "from": "query", "to": "memory", "variant": "default" },
+    { "id": "memory-model", "from": "memory", "to": "model", "variant": "default" },
+    { "id": "model-thought", "from": "model", "to": "thought", "variant": "default" },
+    { "id": "thought-action", "from": "thought", "to": "action", "label": "not finished — needs tool", "variant": "dashed", "role": "branch" },
+    { "id": "action-model", "from": "action", "to": "model", "label": "tool result", "variant": "default", "role": "return" },
+    { "id": "thought-validate", "from": "thought", "to": "validate", "label": "finished", "variant": "emphasis" },
+    { "id": "validate-response", "from": "validate", "to": "response", "label": "pass", "variant": "emphasis", "role": "return" },
+    { "id": "validate-retry", "from": "validate", "to": "model", "label": "fail — retry", "variant": "dashed", "role": "error" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Built today", "items": ["query → memory → model → thought → action ⇄ model is the real graph (app/agent/graph.py): agent ⇄ tools loop via tools_condition", "The graph terminates the moment thought has no tool call — nothing past that point exists yet"] },
+    { "dot": "amber", "title": "Target, not built", "items": ["The validate step (faithfulness + completeness checks) and its retry-on-fail loop back to the model", "\"Faithfulness\" and \"Completeness\" have no EARS-falsifiable definition yet — needs a spec before it's buildable; drawn here as one combined node — see c4-component-agent-loop.md for the two checks kept as separate steps in the source diagram"] }
+  ]
+}

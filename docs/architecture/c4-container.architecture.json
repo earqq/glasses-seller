@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Container diagram — glasses-seller",
+    "output": "c4-container.archify.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "customer", "type": "external", "label": "Customer", "pos": [40, 300], "size": [140, 60] },
+    { "id": "whatsapp", "type": "external", "label": "WhatsApp", "sublabel": "Meta Cloud API", "tag": "webhook route — target, not built", "pos": [240, 300], "size": [160, 64] },
+    { "id": "agentBackend", "type": "backend", "label": "Agent Backend", "sublabel": "FastAPI + LangGraph", "pos": [480, 300], "size": [190, 70] },
+    { "id": "llm", "type": "external", "label": "LLM API", "sublabel": "Anthropic (built)", "tag": "Gemini / Ollama — target", "pos": [740, 300], "size": [190, 70] },
+    { "id": "mongo", "type": "database", "label": "MongoDB", "sublabel": "Motor (async)", "pos": [480, 460], "size": [170, 64] },
+    { "id": "redis", "type": "database", "label": "Redis", "sublabel": "session store", "tag": "TARGET — not built", "pos": [700, 460], "size": [170, 64] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "glasses-seller backend", "wraps": ["agentBackend", "mongo", "redis"] }
+  ],
+  "connections": [
+    { "id": "customer-whatsapp", "from": "customer", "to": "whatsapp", "label": "sends / receives messages", "labelDy": -28 },
+    { "id": "whatsapp-agent", "from": "whatsapp", "to": "agentBackend", "label": "webhook (target)", "variant": "dashed", "labelDy": 56 },
+    { "id": "agent-llm", "from": "agentBackend", "to": "llm", "label": "chat completion calls", "labelDy": -30 },
+    { "id": "agent-mongo", "from": "agentBackend", "to": "mongo", "label": "reads catalog, persists conversation state", "fromSide": "bottom", "toSide": "top", "labelAt": [420, 410] },
+    { "id": "agent-redis", "from": "agentBackend", "to": "redis", "label": "session state (target)", "variant": "dashed", "fromSide": "bottom", "toSide": "top", "labelDx": 60 }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Built today", "items": ["Agent Backend ↔ MongoDB: product catalog (MongoProductRepository) + conversation memory (langgraph-checkpoint-mongodb)", "Agent Backend → Anthropic via app/agent/llm.py"] },
+    { "dot": "amber", "title": "Target, not built", "items": ["WhatsApp webhook into Agent Backend", "Redis — no session need exists yet that the Mongo checkpointer doesn't already cover; would need an Architect trade-off pass first"] }
+  ]
+}

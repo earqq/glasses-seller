@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Customer purchase journey — glasses-seller",
+    "output": "sequence-purchase-flow.archify.html",
+    "viewBox": [860, 540],
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    { "id": "customer", "type": "external", "label": "Customer" },
+    { "id": "whatsapp", "type": "messagebus", "label": "WhatsApp", "sublabel": "Meta Cloud API" },
+    { "id": "agent", "type": "backend", "label": "Agent", "sublabel": "FastAPI + LangGraph" }
+  ],
+  "segments": [
+    { "from": 160, "to": 268, "label": "Turn 1 — product Q&A (built)" },
+    { "from": 288, "to": 396, "label": "Turn 2 — pricing & delivery Q&A (built)" },
+    { "from": 408, "to": 457, "label": "Turn 3 — payment & shipping (target)" }
+  ],
+  "messages": [
+    { "from": "customer", "to": "whatsapp", "y": 176, "label": "Ask for glasses information" },
+    { "from": "whatsapp", "to": "agent", "y": 202, "label": "Send message to agent api", "variant": "emphasis" },
+    { "from": "agent", "to": "whatsapp", "y": 236, "label": "return response", "variant": "return", "note": "ReAct loop: search_products / get_product_details" },
+    { "from": "whatsapp", "to": "customer", "y": 262, "label": "return response", "variant": "return" },
+
+    { "from": "customer", "to": "whatsapp", "y": 304, "label": "Ask for costs, payments, delivery" },
+    { "from": "whatsapp", "to": "agent", "y": 330, "label": "Send message to agent api", "variant": "emphasis" },
+    { "from": "agent", "to": "whatsapp", "y": 364, "label": "return response", "variant": "return", "note": "ReAct loop: get_delivery_estimate" },
+    { "from": "whatsapp", "to": "customer", "y": 390, "label": "return response", "variant": "return" },
+
+    { "from": "customer", "to": "whatsapp", "y": 424, "label": "Make payment and schedule item pickup" },
+    { "from": "whatsapp", "to": "agent", "y": 452, "label": "Send message to agent api", "variant": "dashed", "note": "target — registers sale + shipping (no payment/order tool exists)" }
+  ],
+  "activations": [
+    { "participant": "agent", "from": 196, "to": 244, "type": "backend" },
+    { "participant": "agent", "from": 324, "to": 372, "type": "backend" },
+    { "participant": "agent", "from": 446, "to": 457, "type": "security" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Built today", "items": ["Turns 1–2 map to real tools: search_products, get_product_details, get_delivery_estimate"] },
+    { "dot": "amber", "title": "Target, not built", "items": ["Turn 3 and the WhatsApp webhook transport itself — today's only real entry point is app/api/routes/chat.py"] }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "System Context — glasses-seller",
+    "output": "c4-context.archify.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "customer", "type": "external", "label": "Customer", "sublabel": "wants to buy glasses", "pos": [40, 260], "size": [150, 64] },
+    { "id": "ads", "type": "external", "label": "Facebook / TikTok Ads", "sublabel": "marketing channel", "pos": [40, 60], "size": [170, 64] },
+    { "id": "whatsapp", "type": "external", "label": "WhatsApp", "sublabel": "Meta Cloud API", "pos": [340, 260], "size": [160, 64] },
+    { "id": "agent", "type": "backend", "label": "Glasses Seller Agent", "sublabel": "single ReAct agent", "pos": [640, 260], "size": [190, 70] },
+    { "id": "llm", "type": "external", "label": "LLM Provider", "sublabel": "Anthropic Claude (built)", "tag": "Gemini / Ollama — target, not built", "pos": [930, 260], "size": [200, 70] }
+  ],
+  "connections": [
+    { "id": "customer-ads", "from": "customer", "to": "ads", "label": "watches", "fromSide": "top", "toSide": "bottom" },
+    { "id": "customer-whatsapp", "from": "customer", "to": "whatsapp", "label": "messages, after the ad", "variant": "emphasis" },
+    { "id": "whatsapp-agent", "from": "whatsapp", "to": "agent", "label": "forwards messages / delivers replies", "variant": "emphasis", "labelDy": -30 },
+    { "id": "agent-llm", "from": "agent", "to": "llm", "label": "calls for reasoning and replies", "labelDy": -32 }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Built today", "items": ["Agent → Anthropic Claude path is real (app/agent/llm.py)", "Customer-facing entry point today is a plain HTTP test harness, not the WhatsApp webhook"] },
+    { "dot": "amber", "title": "Target, not built", "items": ["WhatsApp webhook route (app/channels/whatsapp/, app/api/routes/whatsapp.py)", "Gemini / Ollama as alternate LLM providers"] }
+  ]
+}
